@@ -11,63 +11,157 @@
 </head>
 <body>
 
-    <!-- ##= LOGIN PAGE =## -->
-    <section id="loginScreen" class="login-screen">
-        <div class="login-card">
-            <div class="login-brand">
-                <span class="brand-icon">✦</span>
-                <span class="brand-text">STUDY TASK FLOW</span>
-                <span class="brand-emoji">🎓</span>
+    
+<!-- ##= LOGIN PAGE =## -->
+<section id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <span class="brand-icon">✦</span>
+            <span class="brand-text">STUDY TASK FLOW</span>
+        </div>
+
+        <p class="login-eyebrow">YOUR PERSONAL STUDY SPACE</p>
+
+        <h1>Welcome back!</h1>
+
+        <p class="login-subtitle">
+            Your goals are waiting. Sign in and make your next study session count.
+        </p>
+
+        <form id="loginForm">
+
+            <div id="registerNameGroup" class="hidden">
+                <label for="registerName">Full name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                >
             </div>
 
-            <div class="login-icon">📚</div>
-            <p class="login-eyebrow">YOUR PERSONAL STUDY SPACE</p>
-            <h1>Welcome back!</h1>
-            <p class="login-subtitle">
-                Sign in to organise your studies and keep moving towards your goals.
-            </p>
+            <label for="email">Student email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="student@studyflow.com"
+                required
+            >
 
-            <form id="loginForm">
-                <div id="registerNameGroup" class="hidden">
-                    <label for="registerName">Full name</label>
-                    <input type="text" id="registerName" placeholder="Enter your full name">
-                </div>
+            <div class="password-label-row">
+            <label for="password">Password</label>
+            <button type="button" class="forgot-password">Forgot password?</button>
+            </div>
 
-                <label for="email">Student email</label>
-                <input type="email" id="email" placeholder="student@studyflow.com" required>
+           <div class="password-wrap">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+                <button type="button" id="togglePassword">Show</button>
+            </div>
 
-                <label for="password">Password</label>
-                <div class="password-wrap">
-                    <input type="password" id="password" placeholder="Enter your password" required>
-                    <button type="button" id="togglePassword">Show</button>
-                </div>
+            <p id="loginError" class="login-error"></p>
 
-                <p id="loginError" class="login-error"></p>
-
-                <button type="submit" class="login-submit">
-                    Sign in to Dashboard <span>→</span>
-                </button>
-            </form>
-
-            <button type="button" id="switchAuth" class="text-btn">
-                Don't have an account? Register
+            <button type="submit" class="login-submit">
+                Sign in to Dashboard <span>→</span>
             </button>
 
-            <p class="login-footer">STUDY TASK FLOW · Stay organised. Keep progressing.</p>
+        </form>
+
+        <button type="button" id="switchAuth" class="text-btn">
+            Don't have an account? Register
+        </button>
+
+        <p class="login-footer">
+            STUDY TASK FLOW · Stay organised. Keep progressing.
+        </p>
+
+    </div>
+
+
+    <div class="login-decoration">
+
+        <div class="decoration-orb orb-one"></div>
+        <div class="decoration-orb orb-two"></div>
+
+        <div class="login-quote">
+
+            <h2>
+                Small steps.<br>
+                Big achievements.
+            </h2>
+
+            <p>
+                One organised space for your assignments, deadlines
+                and achievements. Plan smarter, stay focused and
+                celebrate every little win.
+            </p>
+
+
+            <div class="login-preview" aria-hidden="true">
+
+                <div class="preview-topline">
+                    <span class="preview-dots">● ● ●</span>
+                    <span>MY STUDY OVERVIEW</span>
+                    <span class="preview-live">● LIVE</span>
+                </div>
+
+                <div class="preview-greeting">
+                    Your progress, at a glance
+                    <span>✦</span>
+                </div>
+
+                <div class="preview-stats">
+
+                    <div class="preview-stat">
+                        <span class="preview-icon">✓</span>
+                        <strong>12</strong>
+                        <small>Completed</small>
+                    </div>
+
+                    <div class="preview-stat">
+                        <span class="preview-icon purple">◷</span>
+                        <strong>04</strong>
+                        <small>In progress</small>
+                    </div>
+
+                    <div class="preview-stat">
+                        <span class="preview-icon pink">✦</span>
+                        <strong>86%</strong>
+                        <small>Study goal</small>
+                    </div>
+
+                </div>
+
+                <div class="preview-progress-label">
+                    <span>Weekly progress</span>
+                    <strong>78%</strong>
+                </div>
+
+                <div class="preview-progress">
+                    <span></span>
+                </div>
+
+                <div class="preview-bottom">
+                    <span>✧ Stay consistent</span>
+                    <span>Small steps add up →</span>
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="login-decoration">
-            <div class="decoration-orb orb-one"></div>
-            <div class="decoration-orb orb-two"></div>
-            <div class="login-quote">
-                <span>✦</span>
-                <h2>Small steps.<br>Big achievements.</h2>
-                <p>Plan your work, track your marks, and make every study session count.</p>
-            </div>
-            <div class="floating-note note-one">📊 Marks progress tracked</div>
-            <div class="floating-note note-two">✓ Assignment completed</div>
+        <div class="floating-note note-two">
+               ✓ Assignment completed
         </div>
-    </section>
+
+    </div>
+
+</section>
 
 
     <!-- ##= MAIN APPLICATION =## -->
