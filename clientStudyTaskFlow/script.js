@@ -1,14 +1,38 @@
 /* ##= STUDY TASK FLOW - JAVASCRIPT =## */
 
 /* ##= LOGIN SETTINGS =## */
-const DEMO_EMAIL = "student@studyflow.com";
-const DEMO_PASSWORD = "STUDY1234";
-
 const loginScreen = document.getElementById("loginScreen");
 const app = document.getElementById("app");
 const loginForm = document.getElementById("loginForm");
 
 const $ = id => document.getElementById(id);
+
+// Backend connection
+const API_URL = "http://localhost:5000/api";
+
+let token = sessionStorage.getItem("studyflowToken") || "";
+
+async function apiRequest(endpoint, options = {}) {
+    const headers = {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers
+    };
+
+    const response = await fetch(`${API_URL}${endpoint}`, {
+        ...options,
+        headers
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong");
+    }
+
+    return data;
+}
+
 
 function makeId() {
     return Date.now().toString() + Math.random().toString(16).slice(2);
@@ -89,15 +113,13 @@ function cleanMarks(list) {
     }).filter(Boolean);
 }
 
-let tasks = cleanTasks(loadList("studyflowTasks"));
+let tasks = [];
 let subjects = cleanSubjects(loadList("studyflowSubjects"));
-let marks = cleanMarks(loadList("studyflowMarks"));
+let marks = [];
 let notes = localStorage.getItem("studyflowNotes") || "";
 
 function saveData() {
-    localStorage.setItem("studyflowTasks", JSON.stringify(tasks));
     localStorage.setItem("studyflowSubjects", JSON.stringify(subjects));
-    localStorage.setItem("studyflowMarks", JSON.stringify(marks));
     localStorage.setItem("studyflowNotes", notes);
 }
 
