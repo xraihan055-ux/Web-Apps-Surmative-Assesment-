@@ -28,6 +28,11 @@
             </p>
 
             <form id="loginForm">
+                <div id="registerNameGroup" class="hidden">
+                    <label for="registerName">Full name</label>
+                    <input type="text" id="registerName" placeholder="Enter your full name">
+                </div>
+
                 <label for="email">Student email</label>
                 <input type="email" id="email" placeholder="student@studyflow.com" required>
 
@@ -44,12 +49,9 @@
                 </button>
             </form>
 
-            <div class="demo-hint">
-                <strong>Demo student account</strong>
-                <span>Email: student@studyflow.com</span>
-                <span>Password: STUDY1234</span>
-                <button type="button" id="useDemo">Use demo account</button>
-            </div>
+            <button type="button" id="switchAuth" class="text-btn">
+                Don't have an account? Register
+            </button>
 
             <p class="login-footer">STUDY TASK FLOW · Stay organised. Keep progressing.</p>
         </div>
@@ -367,7 +369,7 @@
                             </div>
                             <div>
                                 <label for="markScore">Your mark</label>
-                                <input type="number" id="markScore" min="0" max="100" placeholder="e.g. 85" required>
+                                <input type="number" id="markScore" min="0" max="1000" placeholder="e.g. 85" required>
                             </div>
                             <div>
                                 <label for="markOutOf">Maximum mark</label>
