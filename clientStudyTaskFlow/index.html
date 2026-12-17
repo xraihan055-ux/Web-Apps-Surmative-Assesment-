@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,35 +27,20 @@
                 Sign in to organise your studies and keep moving towards your goals.
             </p>
 
-            <!-- Registration name field -->
-            <div id="registerNameGroup" class="hidden">
-                <label for="registerName">Full name</label>
-                <input
-                    type="text"
-                    id="registerName"
-                    placeholder="Enter your full name"
-                >
-            </div>
-
             <!-- Login and registration form -->
             <form id="loginForm">
+                <!-- Registration name field (moved inside form) -->
+                <div id="registerNameGroup" class="hidden">
+                    <label for="registerName">Full name</label>
+                    <input type="text" id="registerName" placeholder="Enter your full name">
+                </div>
 
                 <label for="email">Student email</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email address"
-                    required
-                >
+                <input type="email" id="email" placeholder="Enter your email address" required>
 
                 <label for="password">Password</label>
                 <div class="password-wrap">
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                        required
-                    >
+                    <input type="password" id="password" placeholder="Enter your password" required>
                     <button type="button" id="togglePassword">Show</button>
                 </div>
 
@@ -65,7 +49,6 @@
                 <button type="submit" class="login-submit">
                     Sign in to Dashboard <span>→</span>
                 </button>
-
             </form>
 
             <!-- Switch between login and registration -->
@@ -73,30 +56,19 @@
                 Don't have an account? Register
             </button>
 
-            <p class="login-footer">
-                STUDY TASK FLOW · Stay organised. Keep progressing.
-            </p>
+            <p class="login-footer">STUDY TASK FLOW · Stay organised. Keep progressing.</p>
         </div>
 
         <div class="login-decoration">
             <div class="decoration-orb orb-one"></div>
             <div class="decoration-orb orb-two"></div>
-
             <div class="login-quote">
                 <span>✦</span>
                 <h2>Small steps.<br>Big achievements.</h2>
-                <p>
-                    Plan your work, track your marks, and make every study session count.
-                </p>
+                <p>Plan your work, track your marks, and make every study session count.</p>
             </div>
-
-            <div class="floating-note note-one">
-                📊 Marks progress tracked
-            </div>
-
-            <div class="floating-note note-two">
-                ✓ Assignment completed
-            </div>
+            <div class="floating-note note-one">📊 Marks progress tracked</div>
+            <div class="floating-note note-two">✓ Assignment completed</div>
         </div>
     </section>
 
@@ -106,14 +78,10 @@
 
         <!-- ##= SIDEBAR =## -->
         <aside class="sidebar">
-
             <div class="sidebar-brand">
                 <div class="sidebar-logo">✦</div>
                 <div>
-                    <h2>
-                        <span class="brand-text">STUDY TASK FLOW</span>
-                        <span class="brand-emoji">🎓</span>
-                    </h2>
+                    <h2><span class="brand-text">STUDY TASK FLOW</span> <span class="brand-emoji">🎓</span></h2>
                     <span>STUDENT WORKSPACE</span>
                 </div>
             </div>
@@ -121,36 +89,18 @@
             <p class="side-text">STUDENT WORKSPACE</p>
 
             <nav>
-                <button class="nav-btn active" data-page="dashboard">
-                    <span>🏠</span> Dashboard
-                </button>
-
-                <button class="nav-btn" data-page="tasks">
-                    <span>📋</span> My Tasks
-                </button>
-
-                <button class="nav-btn" data-page="deadlines">
-                    <span>🗓️</span> Deadlines
-                </button>
-
-                <button class="nav-btn" data-page="subjects">
-                    <span>📊</span> Subjects
-                </button>
-
-                <button class="nav-btn" data-page="marks">
-                    <span>🎓</span> Study Marks
-                </button>
-
-                <button class="nav-btn" data-page="notes">
-                    <span>📝</span> My Notes
-                </button>
+                <button class="nav-btn active" data-page="dashboard"><span>🏠</span> Dashboard</button>
+                <button class="nav-btn" data-page="tasks"><span>📋</span> My Tasks</button>
+                <button class="nav-btn" data-page="deadlines"><span>🗓️</span> Deadlines</button>
+                <button class="nav-btn" data-page="subjects"><span>📊</span> Subjects</button>
+                <button class="nav-btn" data-page="marks"><span>🎓</span> Study Marks</button>
+                <button class="nav-btn" data-page="notes"><span>📝</span> My Notes</button>
             </nav>
 
             <div class="sidebar-bottom">
                 <button id="themeBtn">🌙 Change Theme</button>
                 <p>Make every study day count ✨</p>
             </div>
-
         </aside>
 
 
@@ -161,9 +111,7 @@
                 <div>
                     <p class="top-eyebrow">STUDENT WORKSPACE</p>
                     <h1 id="pageTitle">Dashboard</h1>
-                    <p class="top-subtitle">
-                        Organise your studies and achieve your goals.
-                    </p>
+                    <p class="top-subtitle">Organise your studies and achieve your goals.</p>
                 </div>
 
                 <div class="profile">
@@ -183,64 +131,44 @@
                         <h2 class="welcome-title">Welcome back, Student! 👋</h2>
                         <p>Let's make today productive.</p>
                     </div>
-
-                    <button class="primary-btn" id="dashboardAddTask">
-                        + Add New Task
-                    </button>
-
+                    <button class="primary-btn" id="dashboardAddTask">+ Add New Task</button>
                     <div class="welcome-shape shape-one"></div>
                     <div class="welcome-shape shape-two"></div>
                 </div>
 
                 <!-- ##= TASK STATISTICS =## -->
                 <div class="stats">
-
                     <div class="stat-card stat-total">
-                        <div class="stat-top">
-                            <span>Total Tasks</span>
-                            <span class="stat-icon">📚</span>
-                        </div>
+                        <div class="stat-top"><span>Total Tasks</span><span class="stat-icon">📚</span></div>
                         <h2 id="totalTasks">0</h2>
                         <p>All your tasks</p>
                         <div class="stat-accent"></div>
                     </div>
 
                     <div class="stat-card stat-completed">
-                        <div class="stat-top">
-                            <span>Completed</span>
-                            <span class="stat-icon">✓</span>
-                        </div>
+                        <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
                         <h2 id="completedTasks">0</h2>
                         <p>Finished tasks</p>
                         <div class="stat-accent"></div>
                     </div>
 
                     <div class="stat-card stat-pending">
-                        <div class="stat-top">
-                            <span>Pending</span>
-                            <span class="stat-icon">⌛</span>
-                        </div>
+                        <div class="stat-top"><span>Pending</span><span class="stat-icon">⌛</span></div>
                         <h2 id="pendingTasks">0</h2>
                         <p>Tasks to complete</p>
                         <div class="stat-accent"></div>
                     </div>
 
                     <div class="stat-card stat-overdue">
-                        <div class="stat-top">
-                            <span>Overdue</span>
-                            <span class="stat-icon">!</span>
-                        </div>
+                        <div class="stat-top"><span>Overdue</span><span class="stat-icon">!</span></div>
                         <h2 id="overdueTasks">0</h2>
                         <p>Past deadlines</p>
                         <div class="stat-accent"></div>
                     </div>
-
                 </div>
-
 
                 <!-- ##= CHART =## -->
                 <div class="panel">
-
                     <div class="panel-heading">
                         <div>
                             <p class="section-kicker">YOUR PERFORMANCE</p>
@@ -253,39 +181,16 @@
                         <div class="chart-wrap">
                             <canvas id="taskChart"></canvas>
                         </div>
-
                         <div class="chart-legend">
-                            <div>
-                                <span class="legend-dot dot-total"></span>
-                                <span>Total tasks</span>
-                                <strong id="chartTotal">0</strong>
-                            </div>
-
-                            <div>
-                                <span class="legend-dot dot-completed"></span>
-                                <span>Completed</span>
-                                <strong id="chartCompleted">0</strong>
-                            </div>
-
-                            <div>
-                                <span class="legend-dot dot-pending"></span>
-                                <span>Pending</span>
-                                <strong id="chartPending">0</strong>
-                            </div>
-
-                            <div>
-                                <span class="legend-dot dot-overdue"></span>
-                                <span>Overdue</span>
-                                <strong id="chartOverdue">0</strong>
-                            </div>
+                            <div><span class="legend-dot dot-total"></span><span>Total tasks</span><strong id="chartTotal">0</strong></div>
+                            <div><span class="legend-dot dot-completed"></span><span>Completed</span><strong id="chartCompleted">0</strong></div>
+                            <div><span class="legend-dot dot-pending"></span><span>Pending</span><strong id="chartPending">0</strong></div>
+                            <div><span class="legend-dot dot-overdue"></span><span>Overdue</span><strong id="chartOverdue">0</strong></div>
                         </div>
                     </div>
-
                 </div>
 
-
                 <div class="content-grid">
-
                     <div class="panel">
                         <div class="panel-heading">
                             <h3>Today's Tasks 📚</h3>
@@ -300,13 +205,9 @@
                             <span id="progressPercent">0%</span>
                         </div>
                         <p class="center">Overall completion</p>
-                        <p class="center" id="progressText">
-                            0 out of 0 tasks completed.
-                        </p>
+                        <p class="center" id="progressText">0 out of 0 tasks completed.</p>
                     </div>
-
                 </div>
-
 
                 <div class="panel">
                     <div class="panel-heading">
@@ -315,13 +216,11 @@
                     </div>
                     <div id="upcomingTasks"></div>
                 </div>
-
             </section>
 
 
             <!-- ##= TASKS PAGE =## -->
             <section id="tasks" class="page hidden">
-
                 <div class="panel form-panel">
                     <div class="panel-heading">
                         <div>
@@ -331,32 +230,19 @@
                     </div>
 
                     <form id="taskForm">
-
                         <div class="form-grid">
-
                             <div>
                                 <label for="taskTitle">Task name</label>
-                                <input
-                                    id="taskTitle"
-                                    placeholder="e.g. Complete web assignment"
-                                    required
-                                >
+                                <input id="taskTitle" placeholder="e.g. Complete web assignment" required>
                             </div>
-
                             <div>
                                 <label for="taskSubject">Subject</label>
-                                <input
-                                    id="taskSubject"
-                                    placeholder="e.g. Web Development"
-                                    required
-                                >
+                                <input id="taskSubject" placeholder="e.g. Web Development" required>
                             </div>
-
                             <div>
                                 <label for="taskDate">Due date</label>
                                 <input type="date" id="taskDate" required>
                             </div>
-
                             <div>
                                 <label for="taskPriority">Priority</label>
                                 <select id="taskPriority">
@@ -365,32 +251,25 @@
                                     <option>High</option>
                                 </select>
                             </div>
-
                         </div>
-
                         <button class="primary-btn" type="submit">+ Add Task</button>
                         <p id="taskMessage" class="form-message"></p>
-
                     </form>
                 </div>
-
 
                 <div class="panel">
                     <div class="panel-heading">
                         <h3>My Tasks 📋</h3>
                         <span class="chart-chip">Manage your work</span>
                     </div>
-
                     <div class="filters">
                         <input id="taskSearch" placeholder="🔍 Search tasks...">
-
                         <select id="taskFilter">
                             <option value="all">All tasks</option>
                             <option value="pending">Pending</option>
                             <option value="completed">Completed</option>
                             <option value="overdue">Overdue</option>
                         </select>
-
                         <select id="priorityFilter">
                             <option value="all">All priorities</option>
                             <option>High</option>
@@ -398,10 +277,8 @@
                             <option>Low</option>
                         </select>
                     </div>
-
                     <div id="taskList"></div>
                 </div>
-
             </section>
 
 
@@ -419,126 +296,73 @@
 
             <!-- ##= SUBJECTS PAGE =## -->
             <section id="subjects" class="page hidden">
-
                 <div class="panel form-panel">
                     <h3>Add a Subject 📚</h3>
-
                     <form id="subjectForm">
                         <div class="form-grid">
-
                             <div>
                                 <label for="subjectName">Subject name</label>
-                                <input
-                                    id="subjectName"
-                                    placeholder="e.g. Programming"
-                                    required
-                                >
+                                <input id="subjectName" placeholder="e.g. Programming" required>
                             </div>
-
                             <div>
                                 <label for="subjectTeacher">Teacher / Lecturer</label>
-                                <input
-                                    id="subjectTeacher"
-                                    placeholder="e.g. Mr Ahmed"
-                                >
+                                <input id="subjectTeacher" placeholder="e.g. Mr Ahmed">
                             </div>
-
                         </div>
-
                         <button class="primary-btn">+ Add Subject</button>
                     </form>
                 </div>
-
                 <div class="subject-grid" id="subjectGrid"></div>
-
             </section>
 
 
             <!-- ##= STUDY MARKS PAGE =## -->
             <section id="marks" class="page hidden">
-
                 <div class="marks-summary">
-
                     <div class="mark-summary-card">
                         <span>Average Marks</span>
                         <strong id="averageMarks">0%</strong>
                         <small>Your average performance</small>
                     </div>
-
                     <div class="mark-summary-card">
                         <span>Highest Mark</span>
                         <strong id="highestMark">0%</strong>
                         <small>Your best result</small>
                     </div>
-
                     <div class="mark-summary-card">
                         <span>Subjects Recorded</span>
                         <strong id="marksCount">0</strong>
                         <small>Subjects with marks</small>
                     </div>
-
                 </div>
-
 
                 <div class="panel form-panel">
                     <div class="panel-heading">
                         <h3>Add Study Marks 🎓</h3>
                     </div>
-
                     <form id="markForm">
-
                         <div class="form-grid">
-
                             <div>
                                 <label for="markSubject">Subject</label>
-                                <input
-                                    id="markSubject"
-                                    placeholder="e.g. Web Development"
-                                    required
-                                >
+                                <input id="markSubject" placeholder="e.g. Web Development" required>
                             </div>
-
                             <div>
                                 <label for="markAssessment">Assessment</label>
-                                <input
-                                    id="markAssessment"
-                                    placeholder="e.g. Assignment 1"
-                                    required
-                                >
+                                <input id="markAssessment" placeholder="e.g. Assignment 1" required>
                             </div>
-
                             <div>
                                 <label for="markScore">Your mark</label>
-                                <input
-                                    type="number"
-                                    id="markScore"
-                                    min="0"
-                                    max="100"
-                                    placeholder="e.g. 85"
-                                    required
-                                >
+                                <input type="number" id="markScore" min="0" max="100" placeholder="e.g. 85" required>
                             </div>
-
                             <div>
                                 <label for="markOutOf">Maximum mark</label>
-                                <input
-                                    type="number"
-                                    id="markOutOf"
-                                    min="1"
-                                    max="1000"
-                                    value="100"
-                                    required
-                                >
+                                <input type="number" id="markOutOf" min="1" max="1000" value="100" required>
                             </div>
-
                         </div>
-
                         <button class="primary-btn" type="submit">+ Save Marks</button>
                         <p id="markMessage" class="form-message"></p>
-
                     </form>
                 </div>
-
 
                 <div class="panel">
                     <div class="panel-heading">
@@ -546,35 +370,24 @@
                     </div>
                     <div id="marksList"></div>
                 </div>
-
             </section>
 
 
             <!-- ##= NOTES PAGE =## -->
             <section id="notes" class="page hidden">
-
                 <div class="panel notes-panel">
                     <p class="section-kicker">YOUR PERSONAL SPACE</p>
                     <h3>My Study Notes 📝</h3>
-                    <p class="muted-copy">
-                        Write down important reminders and study notes.
-                    </p>
-
-                    <textarea
-                        id="notesText"
-                        placeholder="Write your study notes here..."
-                    ></textarea>
-
+                    <p class="muted-copy">Write down important reminders and study notes.</p>
+                    <textarea id="notesText" placeholder="Write your study notes here..."></textarea>
                     <button id="saveNotes" class="primary-btn">Save Notes</button>
                     <p id="notesMessage" class="form-message"></p>
                 </div>
-
             </section>
 
         </main>
     </div>
 
     <script src="script.js"></script>
-
 </body>
 </html>
