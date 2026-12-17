@@ -33,6 +33,39 @@ async function apiRequest(endpoint, options = {}) {
     return data;
 }
 
+async function loadBackendData() {
+    try {
+        const [taskData, markData] = await Promise.all([
+            apiRequest("/tasks"),
+            apiRequest("/marks")
+        ]);
+
+        tasks = taskData.map(task => ({
+            id: task._id,
+            title: task.title,
+            subject: task.subject || "General",
+            date: task.dueDate
+                ? new Date(task.dueDate).toISOString().slice(0, 10)
+                : "",
+            priority: task.priority || "Medium",
+            completed: task.status === "Completed"
+        }));
+
+        marks = markData.map(mark => ({
+            id: mark._id,
+            subject: mark.subject,
+            assessment: mark.assessment || "Assessment",
+            score: mark.score,
+            outOf: mark.totalMarks
+        }));
+
+        renderAll();
+
+    } catch (error) {
+        alert("Unable to load your data: " + error.message);
+    }
+}
+
 
 function makeId() {
     return Date.now().toString() + Math.random().toString(16).slice(2);
@@ -125,7 +158,6 @@ function saveData() {
 
 /* save the cleaned data straight away */
 saveData();
-
 
 /* ##= LOGIN AND LOGOUT =## */
 $("useDemo").addEventListener("click", () => {
@@ -226,7 +258,7 @@ $("dashboardAddTask").addEventListener("click", () => {
 
 
 /* ##= TASK FUNCTIONS =## */
-$("taskForm").addEventListener("submit", event => {
+$("taskForm").addEventListener("submit", async event => {
     event.preventDefault();
 
     const title = $("taskTitle").value.trim();
@@ -236,61 +268,88 @@ $("taskForm").addEventListener("submit", event => {
 
     if (!title || !subject || !date) return;
 
-    tasks.push({
-        id: makeId(),
-        title,
-        subject,
-        date,
-        priority,
-        completed: false
-    });
+    try {
+        await apiRequest("/tasks", {
+            method: "POST",
+            body: JSON.stringify({
+                title,
+                subject,
+                dueDate: date,
+                priority,
+                status: "Pending"
+            })
+        });
 
-    saveData();
-    $("taskForm").reset();
-    $("taskPriority").value = "Medium";
-    $("taskMessage").textContent = "Task added successfully!";
-    renderAll();
+        await loadBackendData();
 
-    setTimeout(() => {
-        $("taskMessage").textContent = "";
-    }, 2500);
+        $("taskForm").reset();
+        $("taskPriority").value = "Medium";
+        $("taskMessage").textContent = "Task added successfully!";
+
+    } catch (error) {
+        $("taskMessage").textContent = error.message;
+    }
 });
 
-function toggleTask(id) {
-    tasks = tasks.map(task =>
-        task.id === id
-            ? { ...task, completed: !task.completed }
-            : task
-    );
+async function toggleTask(id) {
+    const task = tasks.find(item => item.id === id);
+    if (!task) return;
 
-    saveData();
-    renderAll();
+    try {
+        await apiRequest(`/tasks/${id}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                status: task.completed ? "Pending" : "Completed"
+            })
+        });
+
+        await loadBackendData();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
-function deleteTask(id) {
+async function deleteTask(id) {
     if (!confirm("Are you sure you want to delete this task?")) return;
 
-    tasks = tasks.filter(task => task.id !== id);
-    saveData();
-    renderAll();
+    try {
+        await apiRequest(`/tasks/${id}`, {
+            method: "DELETE"
+        });
+
+        await loadBackendData();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
-function editTask(id) {
+async function editTask(id) {
     const task = tasks.find(item => item.id === id);
     if (!task) return;
 
     const newTitle = prompt("Edit task name:", task.title);
     if (newTitle === null) return;
 
-    const trimmedTitle = newTitle.trim();
-    if (!trimmedTitle) {
+    if (!newTitle.trim()) {
         alert("Task name cannot be empty.");
         return;
     }
 
-    task.title = trimmedTitle;
-    saveData();
-    renderAll();
+    try {
+        await apiRequest(`/tasks/${id}`, {
+            method: "PUT",
+            body: JSON.stringify({
+                title: newTitle.trim()
+            })
+        });
+
+        await loadBackendData();
+
+    } catch (error) {
+        alert(error.message);
+    }
 }
 
 function isOverdue(task) {

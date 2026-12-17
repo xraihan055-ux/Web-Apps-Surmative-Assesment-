@@ -8,6 +8,10 @@ router.use(authMiddleware);
 
 const markSchema = new mongoose.Schema({
     subject: { type: String, required: true },
+    assessment: {
+        type: String,
+        required: true
+    },
     score: { type: Number, required: true, min: 0 },
     totalMarks: { type: Number, required: true, min: 1 },
     user: {
@@ -32,7 +36,7 @@ router.get("/", async (req, res) => {
 // Add a mark
 router.post("/", async (req, res) => {
     try {
-        const { subject, score, totalMarks } = req.body;
+        const { subject, assessment, score, totalMarks } = req.body;
 
         if (!subject || typeof subject !== "string" || !subject.trim()) {
             return res.status(400).json({ message: "Subject is required" });
@@ -58,6 +62,7 @@ router.post("/", async (req, res) => {
 
         const mark = await Mark.create({
             subject: subject.trim(),
+            assessment,
             score,
             totalMarks,
             user: req.user.id
