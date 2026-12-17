@@ -626,7 +626,7 @@ function deleteSubject(id) {
 
 
 /* ##= STUDY MARKS =## */
-$("markForm").addEventListener("submit", event => {
+$("markForm").addEventListener("submit", async event => {
     event.preventDefault();
 
     const subject = $("markSubject").value.trim();
@@ -637,23 +637,31 @@ $("markForm").addEventListener("submit", event => {
     if (!subject || !assessment || !outOf ||
         score < 0 || score > outOf || outOf <= 0) {
         $("markMessage").textContent =
-            "Please enter a valid mark within the maximum score.";
+            "Please enter valid marks.";
         return;
     }
 
-    marks.push({
-        id: makeId(),
-        subject,
-        assessment,
-        score,
-        outOf
-    });
+    try {
+        await apiRequest("/marks", {
+            method: "POST",
+            body: JSON.stringify({
+                subject,
+                assessment,
+                score,
+                totalMarks: outOf
+            })
+        });
 
-    saveData();
-    $("markForm").reset();
-    $("markOutOf").value = 100;
-    $("markMessage").textContent = "Study marks saved successfully!";
-    renderMarks();
+        await loadBackendData();
+
+        $("markForm").reset();
+        $("markOutOf").value = 100;
+        $("markMessage").textContent =
+            "Study marks saved successfully!";
+
+    } catch (error) {
+        $("markMessage").textContent = error.message;
+    }
 });
 
 function getGrade(percentage) {
@@ -716,7 +724,6 @@ function deleteMark(id) {
     saveData();
     renderMarks();
 }
-
 
 /* ##= NOTES =## */
 $("notesText").value = notes;
