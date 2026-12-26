@@ -2396,3 +2396,57 @@ body.dark .login-card #switchAuth {
 body.dark .login-card .brand-text {
     background-image: linear-gradient(100deg, #8ea8ff, #b09bff 60%, #ff8fbd);
 }
+
+/* =========================================
+   CENTRED TITLE + SECOND FLOATING LABEL
+========================================= */
+
+/* Logo above the title, both centred */
+.login-brand {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.login-brand .brand-text {
+    font-size: 23px;
+}
+
+/* "Study goal reached" label, matching "Assignment completed" */
+.floating-note.note-one {
+    display: block;
+    top: auto;
+    left: auto;
+    right: 5%;
+    bottom: 7%;
+    z-index: 4;
+    padding: 12px 16px;
+    color: #f7f9ff;
+    font-size: 11px;
+    font-weight: 600;
+    animation: float 5s ease-in-out -2.5s infinite, noteFade 1s .6s both;
+}
+
+@keyframes noteFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Spacing */
+.demo-account {
+    margin-top: 16px;
+}
+
+#loginForm > label {
+    margin-bottom: 0;
+}
+
+@media (min-width: 801px) and (max-height: 850px) {
+    .login-brand { flex-direction: row; justify-content: center; margin-bottom: 14px; }
+    .demo-account { margin-top: 10px; }
+}
+
+@media (max-width: 1050px), (max-height: 720px) {
+    .floating-note.note-one { display: none; }
+}
