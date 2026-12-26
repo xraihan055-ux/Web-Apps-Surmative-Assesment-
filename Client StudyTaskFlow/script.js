@@ -103,6 +103,15 @@ function setAuthMode(mode) {
 }
 
 $("switchAuth").addEventListener("click", () => setAuthMode(authMode === "login" ? "register" : "login"));
+// DEMO ACCOUNT LOGIN
+$("demoLoginBtn").addEventListener("click", () => {
+    setAuthMode("login");
+
+    $("email").value = "demo@studyflow.com";
+    $("password").value = "StudyFlowDemo26!";
+
+    loginForm.requestSubmit();
+});
 
 $("togglePassword").addEventListener("click", () => {
     const field = $("password");

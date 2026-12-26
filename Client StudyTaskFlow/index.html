@@ -11,7 +11,6 @@
 </head>
 <body>
 
-    
 <!-- ##= LOGIN PAGE =## -->
 <section id="loginScreen" class="login-screen">
 
@@ -71,6 +70,13 @@
             </button>
 
         </form>
+        <div class="demo-account">
+        <p>Want to explore first?</p>
+        <button type="button" id="demoLoginBtn" class="demo-login-btn">
+        ✨ Continue with Demo Account
+        </button>
+        <small>Try Study Task Flow without creating your own account.</small>
+        </div>
 
         <button type="button" id="switchAuth" class="text-btn">
             Don't have an account? Register
@@ -81,7 +87,6 @@
         </p>
 
     </div>
-
 
     <div class="login-decoration">
 
@@ -100,7 +105,6 @@
                 and achievements. Plan smarter, stay focused and
                 celebrate every little win.
             </p>
-
 
             <div class="login-preview" aria-hidden="true">
 
@@ -163,7 +167,6 @@
 
 </section>
 
-
     <!-- ##= MAIN APPLICATION =## -->
     <div id="app" class="app hidden">
 
@@ -206,7 +209,6 @@
             </div>
         </aside>
 
-
         <!-- ##= MAIN CONTENT =## -->
         <main class="main">
 
@@ -223,7 +225,6 @@
                     <button id="logoutBtn" class="logout-btn">Log out</button>
                 </div>
             </header>
-
 
             <!-- ##= DASHBOARD PAGE =## -->
             <section id="dashboard" class="page">
@@ -329,7 +330,6 @@
                 </div>
             </section>
 
-
             <!-- ##= TASKS PAGE =## -->
             <section id="tasks" class="page hidden">
                 <div class="panel form-panel">
@@ -392,7 +392,6 @@
                 </div>
             </section>
 
-
             <!-- ##= DEADLINES PAGE =## -->
             <section id="deadlines" class="page hidden">
                 <div class="panel">
@@ -403,7 +402,6 @@
                     <div id="deadlineList"></div>
                 </div>
             </section>
-
 
             <!-- ##= SUBJECTS PAGE =## -->
             <section id="subjects" class="page hidden">
@@ -425,7 +423,6 @@
                 </div>
                 <div class="subject-grid" id="subjectGrid"></div>
             </section>
-
 
             <!-- ##= STUDY MARKS PAGE =## -->
             <section id="marks" class="page hidden">
@@ -470,7 +467,7 @@
                                 <input type="number" id="markOutOf" min="1" max="1000" value="100" required>
                             </div>
                         </div>
-                        <button class="primary-btn">+ Save Marks</button>
+                        <button class="primary-btn" type="submit">+ Save Marks</button>
                         <p id="markMessage" class="form-message"></p>
                     </form>
                 </div>
@@ -482,7 +479,6 @@
                     <div id="marksList"></div>
                 </div>
             </section>
-
 
             <!-- ##= NOTES PAGE =## -->
             <section id="notes" class="page hidden">
@@ -502,3 +498,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+

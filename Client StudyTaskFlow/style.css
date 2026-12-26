@@ -2262,3 +2262,137 @@ button:disabled{opacity:.6;cursor:not-allowed}
         display: none;
     }
 }
+
+/* =====================================================
+   DEMO ACCOUNT + LOGIN FINISHING TOUCHES
+   (added at the end; the styles above are unchanged)
+===================================================== */
+
+/* Demo account section */
+.demo-account {
+    margin-top: 16px;
+    text-align: center;
+}
+
+/* "Want to explore first?" with a line on each side */
+.demo-account p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 11px;
+    color: #8a93a8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.demo-account p::before,
+.demo-account p::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e6e9f4;
+}
+
+.demo-login-btn {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 16px;
+    border: 1px solid #d6ceff;
+    border-radius: 11px;
+    background: linear-gradient(105deg, #f4f2ff, #fbf0fa);
+    color: #5b48c2;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.demo-login-btn:hover {
+    border-color: #8876e8;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 18px rgba(121, 80, 242, .16);
+}
+
+.demo-account small {
+    display: block;
+    margin-top: 8px;
+    color: #8a93a8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Centre the register button */
+.login-card #switchAuth {
+    display: block;
+    width: fit-content;
+    margin: 14px auto 0;
+}
+
+/* Keyboard focus */
+.login-card button:focus-visible {
+    outline: 3px solid #b8aaf8;
+    outline-offset: 2px;
+}
+
+/* Fit better on shorter laptop screens */
+@media (min-width: 801px) and (max-height: 850px) {
+    .login-card { padding-top: 22px; padding-bottom: 18px; }
+    .login-brand { margin-bottom: 16px; }
+    .login-subtitle { margin-bottom: 14px; }
+    .login-card input { min-height: 42px; }
+    .login-submit { min-height: 45px; margin-top: 8px; }
+    .demo-account { margin-top: 8px; }
+    .demo-login-btn { min-height: 42px; }
+    .login-footer { margin-top: 12px; padding-top: 10px; }
+}
+
+/* Login page in dark mode */
+body.dark .login-screen {
+    background: linear-gradient(135deg, #111a2d, #17223b);
+}
+
+body.dark .login-card {
+    background: #1d2a42;
+    border-color: #30415e;
+}
+
+body.dark .login-card h1,
+body.dark .login-card label {
+    color: #eef2ff;
+}
+
+body.dark .login-card input:focus {
+    background: #172238;
+}
+
+body.dark .login-subtitle,
+body.dark .demo-account p,
+body.dark .demo-account small {
+    color: #aab6cc;
+}
+
+body.dark .demo-account p::before,
+body.dark .demo-account p::after,
+body.dark .login-footer {
+    border-color: #30415e;
+}
+
+body.dark .demo-account p::before,
+body.dark .demo-account p::after {
+    background: #30415e;
+}
+
+body.dark .demo-login-btn,
+body.dark .login-card #switchAuth {
+    background: #293754;
+    border-color: #4a4b80;
+    color: #d9d2ff;
+}
+
+/* No empty gap when there is no login message */
+.login-error:empty {
+    display: none;
+}
+
+/* Brighter brand name on the dark login card */
+body.dark .login-card .brand-text {
+    background-image: linear-gradient(100deg, #8ea8ff, #b09bff 60%, #ff8fbd);
+}
