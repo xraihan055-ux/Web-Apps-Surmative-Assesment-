@@ -1,10 +1,3 @@
-/* ==========================================================
-   STUDY TASK FLOW - FRONTEND / EXPRESS API CONNECTION
-   Backend: http://localhost:5000/api
-   MongoDB features: authentication, tasks, marks, alerts.
-   Local browser features: subjects, notes, theme preference.
-   ========================================================== */
-
 const API_URL = "http://localhost:5000/api";
 const $ = (id) => document.getElementById(id);
 
